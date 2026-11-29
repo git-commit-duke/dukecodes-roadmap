@@ -21,6 +21,7 @@ Most breaches use valid credentials. Access based on identity (which person, on 
 ## Break it
 - From a device the policy should not allow, try to reach a node. It must be refused.
 - Scan the full history of every repo with gitleaks. Zero findings, or you rotate what it finds.
+- Test the scanner, not only the repos. On a throwaway branch, plant a fake key (never a real one) in two shapes real code uses: set through `os.environ['FAKE_API_KEY']`, and inside a Jupyter notebook (an `.ipynb` file, which stores code as JSON). If the scan stays clean, find out why, then add your own rule or a second scanner until both are caught. Delete the branch. A clean scan proves only what the rules can see.
 - On the domain-joined client, try to override a GPO as a standard user. The next policy refresh must put it back.
 
 ## Explain it
