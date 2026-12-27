@@ -21,6 +21,7 @@ Attackers increasingly skip your code and go after the build: a poisoned depende
 ## Break it
 - Add a fake secret to CI, then open a pull request that tries to print it in the log. Masking should hide it. Then write down why masking alone is not a control.
 - Change one byte of the image after signing and run the verification. It must fail.
+- Check that your gates bind. In a throwaway public repo with one CI check, push a commit straight to `main`, then merge a pull request whose check is red. Both go through, so the pipeline is only advice. Add a ruleset for `main` (GitHub's server-side branch rules): pull request required, the check required, force pushes and deletion blocked, nobody on the bypass list. Try both again. Both must be refused. To undo, set the ruleset to Disabled. On the free plan rulesets work on public repos only (checked 2026-12-27). Add the same ruleset to every public repo where you merge pull requests.
 - From a fork, open a pull request that edits the workflow. Your secrets must not be available to it.
 
 ## Explain it
