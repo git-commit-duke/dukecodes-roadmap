@@ -2257,6 +2257,28 @@
     [
      [
       "t",
+      "Check that your gates bind. In a throwaway public repo with one CI check, push a commit straight to "
+     ],
+     [
+      "c",
+      "main"
+     ],
+     [
+      "t",
+      ", then merge a pull request whose check is red. Both go through, so the pipeline is only advice. Add a ruleset for "
+     ],
+     [
+      "c",
+      "main"
+     ],
+     [
+      "t",
+      " (GitHub's server-side branch rules): pull request required, the check required, force pushes and deletion blocked, nobody on the bypass list. Try both again. Both must be refused. To undo, set the ruleset to Disabled. On the free plan rulesets work on public repos only (checked 2026-12-27). Add the same ruleset to every public repo where you merge pull requests."
+     ]
+    ],
+    [
+     [
+      "t",
       "From a fork, open a pull request that edits the workflow. Your secrets must not be available to it."
      ]
     ]
